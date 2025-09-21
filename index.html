@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TaskMate PWA</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>TaskMate</h1>
+    <div id="student-info">
+      <span id="stu-name">Adegoke Fahd Akanni</span> • 
+      <span id="stu-id">230702403293</span>
+    </div>
+  </header>
+
+  <main>
+    <form id="task-form">
+      <input id="task-text" placeholder="New task" required />
+      <input id="task-time" type="datetime-local" />
+      <button type="submit">Add</button>
+    </form>
+
+    <ul id="tasks"></ul>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(()=>{});
+    }
+  </script>
+</body>
+</html>
